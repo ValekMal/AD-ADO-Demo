@@ -1,3 +1,4 @@
+# run: .\start_REST.ps1 -count_from 10 -count_to 100
 param(
     [Parameter(Mandatory = $true)]
     [string]$count_from,
