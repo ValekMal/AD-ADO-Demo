@@ -57,3 +57,21 @@ SELECT
     -- Random timestamp within the last 365 days
     NOW() - (random() * interval '365 days')
 FROM generate_series(1, 10) AS i;
+
+
+
+-------------------------
+---- load from XML into customers_landing
+-- DROP TABLE public.customers_landing;
+
+CREATE TABLE public.customers_landing (
+	customer_id serial4 NOT NULL,
+	first_name varchar(50) NOT NULL,
+	last_name varchar(50) NOT NULL,
+	email varchar(100) NOT NULL,
+	phone varchar(20) NULL,
+	city varchar(50) NULL,
+	is_active bool DEFAULT true NULL,
+	created_at timestamp DEFAULT CURRENT_TIMESTAMP NULL,
+    loaded_at timestamp DEFAULT CURRENT_TIMESTAMP NULL
+);
